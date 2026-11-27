@@ -30,7 +30,8 @@ Its headings (`# Voice profile: <name>`, `## Base voice`, `## Channels` with one
 Check in this order and use the first hit:
 
 1. `~/.ghostwriter/config.md` — names the active profile (`active: <name>`);
-   load `~/.ghostwriter/profiles/<name>.md`.
+   load `~/.ghostwriter/profiles/<name>.md`. If that file is missing,
+   say so in one line and fall through to step 2.
 2. `~/.ghostwriter/profiles/` — if exactly one profile exists, use it; if
    several and no config, ask which one (then offer to save it as active).
 3. `profiles/` inside this skill's directory (bundled for Claude Desktop /
@@ -97,7 +98,8 @@ These hold unless the profile explicitly shows the opposite:
 
 Follow "Refine" in [references/train.md](references/train.md). Short version:
 append the correction to `## Learned rules`, then fix any inferred line in
-Base voice or the channel that contradicts it. Learned rules always win.
+Base voice or the channel that contradicts it. Learned rules always win; a rule scoped to a channel ("In `slack-equipo`:
+...") applies only to that channel.
 
 ## Profiles
 
@@ -122,4 +124,5 @@ If you cannot read or write `~/.ghostwriter/` (Claude Desktop, claude.ai):
 `write` uses the bundled or pasted profile; `train` and `refine` still run,
 but end by printing the **full updated profile** in one markdown code block,
 telling the user to save it as `profiles/<name>.md` and re-package the skill
-(or paste it in future chats).
+(or paste it in future chats), and keep applying the updated profile for
+the rest of the conversation.

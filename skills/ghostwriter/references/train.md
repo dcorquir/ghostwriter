@@ -74,7 +74,8 @@ retrain later? (default: no)". Save only on an explicit yes.
   If no profile is active, write `active: <name>` to `~/.ghostwriter/config.md`.
 - No disk access (Desktop): print the full profile in one markdown code block
   and tell the user to save it as `profiles/<name>.md` and re-package the
-  skill, or paste it in future chats.
+  skill, or paste it in future chats. Keep applying the updated profile for
+  the rest of the conversation.
 - Reply with a short summary: channels and sample counts, 3–5 most
   distinctive traits, tentative areas, and a suggestion to try
   `/ghostwriter write ...`.
@@ -87,7 +88,7 @@ a permanent rule.
 1. Load the active profile (see "Locate the profile" in SKILL.md).
 2. Rewrite the correction as a concrete, testable rule; scope it to a channel
    when the user did ("In `slack-equipo`: ..."). If the intent is unclear, ask
-   one question.
+   one question. A channel-scoped rule applies only to that channel.
 3. Append it to `## Learned rules` as `- <YYYY-MM-DD> <rule>`. If it replaces an
    older rule, edit that rule instead of adding a duplicate.
 4. Find every inferred line in `## Base voice` or `## Channels` that
