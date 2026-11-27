@@ -14,7 +14,8 @@ nothing to say rather than writing "N/A":
    is waiting on).
 2. **What was done:** concrete actions and results, with links, PRs, commit
    ids or environments the user gave.
-3. **Next:** the next step, who owns it, and when (`[fecha]` if unknown).
+3. **Next:** the next step, who owns it, and when, only if the user gave
+   them; otherwise omit this part or use a `[placeholder]`.
 4. **Blockers:** what is blocking, and who or what is needed to unblock it.
 
 Use the user's own labels or none at all if the profile's Examples are plain

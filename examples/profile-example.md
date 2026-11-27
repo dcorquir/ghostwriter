@@ -23,7 +23,7 @@ Adjustments:
 - Más formal que el resto: oraciones completas, sin abreviaturas ("pls", "xq"), sin emoji.
 - Asunto corto y concreto (4 a 7 palabras); en respuestas mantiene el asunto original.
 - Abre con la respuesta en la primera frase; la petición al cliente va al final, una sola, con fecha.
-- Cierra con el siguiente paso y quién lo hace, luego "Saludos," y "Alex".
+- Cierra con el siguiente paso y quién lo hace, solo si el usuario lo dio (si no, se omite o va un `[placeholder]`), luego "Saludos," y "Alex".
 - Longitud: 3 a 6 frases.
 
 Examples:
@@ -75,7 +75,7 @@ Examples:
 
 Adjustments:
 - Español técnico y seco, sin saludo, sin firma, sin emoji.
-- Orden: qué se hizo, siguiente paso, bloqueos; una o dos líneas por parte; guiones para listar.
+- Orden: qué se hizo, siguiente paso (solo si el usuario lo dio), bloqueos; una o dos líneas por parte; guiones para listar.
 - Cita PR, rama y ambiente tal cual (`[PR-123]`, `staging`).
 
 Examples:

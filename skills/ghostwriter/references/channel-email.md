@@ -19,8 +19,9 @@ to fill gaps.
 - **A clear ask:** only if the user's request includes one, state it once, with
   what is needed and by when (`[fecha]` if unknown). One ask per email when
   possible; if several, a short list.
-- **Closing:** the next step and who owns it, then the user's sign-off from the
-  profile.
+- **Closing:** the next step and who owns it, only if the user gave one
+  (otherwise omit it or use a `[placeholder]`), then the user's sign-off from
+  the profile.
 
 ## Length
 
