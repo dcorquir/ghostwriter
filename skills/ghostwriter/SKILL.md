@@ -135,6 +135,6 @@ conversation.
 If you cannot read or write `~/.ghostwriter/` (Claude Desktop, claude.ai):
 `write` uses the bundled or pasted profile; `train` and `refine` still run,
 but end by printing the **full updated profile** in one markdown code block,
-telling the user to save it as `profiles/<name>.md` and re-package the skill
-(or paste it in future chats), and keep applying the updated profile for
+telling the user to save it to `~/.ghostwriter/profiles/<name>.md`, run
+`./scripts/package-desktop.sh <name>` and re-upload (or paste it in future chats), and keep applying the updated profile for
 the rest of the conversation.

@@ -42,7 +42,7 @@ About 5 messages per channel is a good start; more is better.
 /ghostwriter write tell the client the delivery moves to next week because QA found a blocker
 ```
 
-You can also just ask in plain language ("reply to this email in my voice"); the skill triggers on that too.
+Installed as a plugin, the command may appear namespaced (e.g. `/ghostwriter:ghostwriter`). You can also just ask in plain language ("reply to this email in my voice"); the skill triggers on that too.
 
 ## Actions
 
@@ -107,7 +107,7 @@ Each has a short guide in [skills/ghostwriter/references/](skills/ghostwriter/re
 
 ## Privacy
 
-- Your profiles and samples stay on your machine, in `~/.ghostwriter/`. Ghostwriter has no server and sends nothing anywhere; the text you share is processed by Claude in your session like any other message.
+- Your profiles and samples stay on your machine, in `~/.ghostwriter/`. Ghostwriter has no server and sends nothing on its own; the text you share is processed by Claude in your session like any other message.
 - Never commit them. This repo's `.gitignore` excludes `profiles/`, `samples/`, `*.zip` and `dist/` as a safety net, but a profile contains snippets of your real writing, so keep it out of public repos regardless.
 - The skill itself never writes profiles or samples inside a git repository unless you ask.
 - Raw samples are saved only if you say yes when asked.
@@ -136,7 +136,7 @@ Then upload `dist/ghostwriter.zip` in the app's skills settings (look under Sett
 
 A zip that includes a profile is private: do not share it. Raw samples are never included.
 
-Without disk access, `train` and `refine` still work, but they end by printing the **full updated profile**. Save it as `profiles/<name>.md` in your checkout, run the packaging script again and re-upload (or paste the profile into future chats).
+Without disk access, `train` and `refine` still work, but they end by printing the **full updated profile**. Save it to `~/.ghostwriter/profiles/<name>.md`, run `./scripts/package-desktop.sh <name>` and re-upload (or paste the profile into future chats).
 
 ## Development
 

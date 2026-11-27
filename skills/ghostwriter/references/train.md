@@ -73,8 +73,9 @@ retrain later? (default: no)". Save only on an explicit yes.
 - Write `~/.ghostwriter/profiles/<name>.md` (create directories as needed).
   If no profile is active, write `active: <name>` to `~/.ghostwriter/config.md`.
 - No disk access (Desktop): print the full profile in one markdown code block
-  and tell the user to save it as `profiles/<name>.md` and re-package the
-  skill, or paste it in future chats. Keep applying the updated profile for
+  and tell the user to save it to `~/.ghostwriter/profiles/<name>.md`, run
+  `./scripts/package-desktop.sh <name>` and re-upload, or paste it in future
+  chats. Keep applying the updated profile for
   the rest of the conversation.
 - Reply with a short summary: channels and sample counts, 3–5 most
   distinctive traits, tentative areas, and a suggestion to try
