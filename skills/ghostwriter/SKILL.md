@@ -13,7 +13,9 @@ step in [references/sending.md](references/sending.md).
 ## Actions
 
 Invocation: `/ghostwriter <action> [args]`. No action, or a natural-language
-request to write something, means `write`.
+request to write something, means `write`. When installed as a plugin the
+command may appear as `/ghostwriter:ghostwriter`; plain-language requests
+work too.
 
 | Action | Does | Details |
 |---|---|---|
@@ -72,8 +74,8 @@ mark the result as not voice-matched.
 6. **Output:** the draft only (for email, a `Subject:` line first), in a code
    block or clearly delimited, then **one line** noting assumptions made and
    placeholders to fill. No preamble, no alternatives unless asked.
-7. **Optional sending:** only if the user asks to send, or a matching tool is
-   present and it is worth one line, follow
+7. **Optional sending:** if the user asks to send, or a matching tool is
+   present, offer once in one line; otherwise say nothing about sending. Follow
    [references/sending.md](references/sending.md). Never send without an
    explicit "yes" to the final text.
 
@@ -135,6 +137,7 @@ conversation.
 If you cannot read or write `~/.ghostwriter/` (Claude Desktop, claude.ai):
 `write` uses the bundled or pasted profile; `train` and `refine` still run,
 but end by printing the **full updated profile** in one markdown code block,
-telling the user to save it to `~/.ghostwriter/profiles/<name>.md`, run
-`./scripts/package-desktop.sh <name>` and re-upload (or paste it in future chats), and keep applying the updated profile for
+telling the user to save it to `~/.ghostwriter/profiles/<name>.md`,
+re-package it from a clone of the ghostwriter repo (see its README:
+`./scripts/package-desktop.sh <name>`) and re-upload (or paste it in future chats), and keep applying the updated profile for
 the rest of the conversation.

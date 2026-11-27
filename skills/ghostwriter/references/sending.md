@@ -14,8 +14,9 @@ Offer only what the available tools support, and never assume a tool exists:
 | `jira` | Add a **comment** to a ticket | A Jira tool that can comment, and the ticket key |
 | `slack-equipo` | Post a **message** to a channel or person | A Slack tool, and the target channel or person |
 
-If no matching tool is present, say nothing about sending, or say in one line
-that you cannot send from here and the user can copy the draft.
+If no matching tool is present, say nothing about sending. Only if the user
+explicitly asked to send, say in one line that you cannot send from here and
+they can copy the draft.
 
 ## Procedure
 

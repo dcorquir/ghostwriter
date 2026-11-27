@@ -43,7 +43,7 @@ check_reference_links() {
 
 check_gitignore() {
   local entry
-  for entry in 'profiles/' 'samples/'; do
+  for entry in 'profiles/' 'samples/' '*.zip' 'dist/' '.superpowers/'; do
     grep -qxF "$entry" "$ROOT/.gitignore" 2>/dev/null \
       || fail ".gitignore must contain '$entry'"
   done
