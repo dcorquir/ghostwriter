@@ -55,7 +55,44 @@ check_no_private_files_tracked() {
   [ -z "$tracked" ] || fail "private files are tracked by git: $(echo "$tracked" | tr '\n' ' ')"
 }
 
-CHECKS="check_skill_exists check_frontmatter check_reference_links check_gitignore check_no_private_files_tracked"
+check_manifests_parse() {
+  local f
+  if ! command -v python3 >/dev/null 2>&1; then
+    echo "NOTE: python3 not found; skipping JSON manifest checks"
+    return 0
+  fi
+  for f in .claude-plugin/plugin.json .claude-plugin/marketplace.json; do
+    [ -f "$ROOT/$f" ] || { fail "$f missing"; continue; }
+    python3 -m json.tool "$ROOT/$f" >/dev/null 2>&1 || fail "$f is not valid JSON"
+  done
+}
+
+# Builds a zip with a fake profile while a samples dir exists (temp HOME);
+# asserts the profile is in the zip and no samples are.
+check_package_excludes_samples() {
+  local pkg="$ROOT/scripts/package-desktop.sh" tmp listing
+  [ -f "$pkg" ] || { fail "scripts/package-desktop.sh missing"; return 0; }
+  command -v zip >/dev/null 2>&1 && command -v unzip >/dev/null 2>&1 \
+    || { echo "NOTE: zip/unzip not found; skipping package check"; return 0; }
+  tmp="$(mktemp -d "${TMPDIR:-/tmp}/ghostwriter-validate.XXXXXX")" || { fail "mktemp failed"; return 0; }
+  mkdir -p "$tmp/home/.ghostwriter/profiles" "$tmp/home/.ghostwriter/samples/fake" "$tmp/out"
+  printf '# Voice profile: fake\n' > "$tmp/home/.ghostwriter/profiles/fake.md"
+  printf 'secret sample\n' > "$tmp/home/.ghostwriter/samples/fake/sample1.txt"
+  if ! HOME="$tmp/home" GHOSTWRITER_DIST_DIR="$tmp/out" bash "$pkg" fake >/dev/null 2>&1; then
+    fail "package-desktop.sh fake failed"
+  elif [ ! -f "$tmp/out/ghostwriter.zip" ]; then
+    fail "package-desktop.sh did not produce ghostwriter.zip"
+  else
+    listing="$(unzip -Z1 "$tmp/out/ghostwriter.zip")"
+    echo "$listing" | grep -q 'ghostwriter/SKILL.md' || fail "zip missing ghostwriter/SKILL.md"
+    echo "$listing" | grep -q 'ghostwriter/profiles/fake.md' || fail "zip missing ghostwriter/profiles/fake.md"
+    echo "$listing" | grep -qi 'samples' && fail "zip contains samples"
+    echo "$listing" | grep -q 'sample1' && fail "zip contains sample files"
+  fi
+  rm -rf "$tmp"
+}
+
+CHECKS="check_skill_exists check_frontmatter check_reference_links check_gitignore check_no_private_files_tracked check_manifests_parse check_package_excludes_samples"
 
 for c in $CHECKS; do
   "$c"

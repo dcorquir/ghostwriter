@@ -7,7 +7,8 @@ description: Drafts emails, Slack messages, Jira comments and other messages in 
 
 Drafts messages that sound like the user, not like an AI. The voice lives in a
 single markdown **profile**; this skill reads it, applies it per channel, and
-improves it from the user's corrections. It **only drafts** — it never sends.
+improves it from the user's corrections. It **drafts**; it sends only via the optional, explicitly confirmed
+step in [references/sending.md](references/sending.md).
 
 ## Actions
 
@@ -33,7 +34,7 @@ Check in this order and use the first hit:
    load `~/.ghostwriter/profiles/<name>.md`. If that file is missing,
    say so in one line and fall through to step 2.
 2. `~/.ghostwriter/profiles/` — if exactly one profile exists, use it; if
-   several and no config, ask which one (then offer to save it as active).
+   several, ask which one (then offer to save it as active).
 3. `profiles/` inside this skill's directory (bundled for Claude Desktop /
    claude.ai). One → use it; several → ask.
 4. A profile pasted in the conversation (starts with `# Voice profile:`).
@@ -50,6 +51,10 @@ mark the result as not voice-matched.
 1. **Pick the channel.** Use the one given, or infer it from the request and
    the channels in the profile ("al cliente" → `email-cliente`, "en Slack al
    equipo" → `slack-equipo`, "en el ticket" → `jira`). If two fit equally, ask.
+   Channel guides (conventions only; the profile overrides them):
+   [email-cliente](references/channel-email.md),
+   [slack-equipo](references/channel-slack.md),
+   [jira](references/channel-jira.md).
 2. **Channel not in the profile** (e.g. WhatsApp): draft with the Base voice,
    say that this channel has no trained register yet, and offer to add it with
    `train`.
@@ -67,6 +72,10 @@ mark the result as not voice-matched.
 6. **Output:** the draft only (for email, a `Subject:` line first), in a code
    block or clearly delimited, then **one line** noting assumptions made and
    placeholders to fill. No preamble, no alternatives unless asked.
+7. **Optional sending:** only if the user asks to send, or a matching tool is
+   present and it is worth one line, follow
+   [references/sending.md](references/sending.md). Never send without an
+   explicit "yes" to the final text.
 
 If the user edits the draft or says what was off ("too formal", "I never say
 X"), apply the fix and offer to save it with `refine`.

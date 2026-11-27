@@ -1,0 +1,15 @@
+{
+  "name": "dcorquir-ghostwriter",
+  "description": "Ghostwriter: an Agent Skill that drafts messages in your own writing voice.",
+  "owner": {
+    "name": "dcorquir",
+    "url": "https://github.com/dcorquir"
+  },
+  "plugins": [
+    {
+      "name": "ghostwriter",
+      "source": "./",
+      "description": "Learns your writing voice and drafts emails, Slack messages and Jira comments that sound like you."
+    }
+  ]
+}
