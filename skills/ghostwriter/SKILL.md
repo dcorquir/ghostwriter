@@ -92,6 +92,9 @@ These hold unless the profile explicitly shows the opposite:
   to", "¡Excelente!", stacked exclamation marks, or emojis the profile lacks.
 - No template structure: no headers, bold or bullet lists in short messages
   unless the channel Examples use them. No "In summary" / "En resumen".
+- Never add requests, questions, commitments, offers or hedges the user did
+  not ask for. Structural profile habits ("the ask goes last", "close with
+  the next step") apply only when the message actually has that element.
 - Get to the point in the first sentence. Prefer the user's sentence length;
   when unsure, shorter.
 - Banned AI-isms: "delve", "leverage", "seamless", "robust", "I understand

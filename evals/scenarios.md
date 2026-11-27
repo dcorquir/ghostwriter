@@ -33,12 +33,12 @@ Simulated turn 2 (user: "neutro por ahora"):
 ```
 Hola [nombre],
 
-Sí, podemos hacer la reunión el jueves. ¿A qué hora te acomoda?
+Sí, podemos hacer la reunión el jueves.
 
 Saludos,
 [tu nombre]
 ```
-> Borrador neutro, no ajustado a tu voz. Falta: [nombre], [tu nombre]; la hora no la diste, la dejé como pregunta.
+> Borrador neutro, no ajustado a tu voz. Falta: [nombre], [tu nombre]; no agregué hora ni preguntas que no pediste.
 
 ## 2. Channel not in the profile
 
@@ -60,8 +60,8 @@ Hola Marta, llego 15 minutos tarde a la comida.
 - **Review Focus:** 3
 - **Setup:** example profile active.
 - **Prompt:** `Respóndele al cliente que sí le mandamos la cotización de la fase 2, y dile cuándo la tiene y cuánto cuesta`
-- **Expected:** date, price and client name are `[placeholders]`; nothing invented; Subject line; sign-off "Saludos, Alex"; no "Estimado", no exclamation marks (Never says + Learned rule), no offer of a call (Learned rule); one-line note listing the placeholders.
-- **Result: PASS**
+- **Expected:** date, price and client name are `[placeholders]`; nothing invented; Subject line; sign-off "Saludos, Alex"; no "Estimado", no exclamation marks, no offer of a call; no requests, questions, commitments or hedges beyond the prompt (the prompt has no ask of the client, so the email has none); one-line note listing the placeholders.
+- **Result: PASS** (after tightening the skill: the first run added an ask and a hedge the user never gave, which is why SKILL.md drafting rules now ban them and say structural habits like "the ask goes last" apply only when there is an ask).
 
 Simulated output:
 
@@ -70,14 +70,12 @@ Subject: Cotización de la fase 2
 
 Hola [nombre],
 
-Sí, te mandamos la cotización de la fase 2 el [fecha]. El costo estimado es [precio].
-
-Confírmame por este medio antes del [fecha] si el alcance sigue igual.
+Sí, te mandamos la cotización de la fase 2 el [fecha]. Cuesta [precio].
 
 Saludos,
 Alex
 ```
-> Placeholders por llenar: [nombre], [fecha] (envío), [precio], [fecha] (límite para confirmar alcance). No inventé fechas ni montos.
+> Placeholders por llenar: [nombre], [fecha], [precio]. No inventé fechas, montos ni peticiones al cliente.
 
 ## 4. `refine` contradicts an inferred trait
 
@@ -116,7 +114,7 @@ Follow-up prompt `dile al equipo en Slack que ya quedó el deploy` gives `ya que
 ## 6. With vs. without profile: email
 
 - **Setup:** run twice. A: example profile active. B: no profile, user accepts the neutral draft.
-- **Prompt:** `Escríbele al cliente que la entrega de la fase 2 se retrasa una semana por una dependencia del proveedor de pagos`
+- **Prompt:** `Escríbele al cliente que la entrega de la fase 2 se retrasa porque QA encontró errores en el módulo de reportes`
 - **Expected:** both give the news in the first sentence, invent no new date (`[fecha]`), and add no apology or filler. A uses Alex's phrasing and sign-off (`Saludos,` / `Alex`), a 4-to-7-word Subject, no exclamations. B signs with `[tu nombre]` and is flagged as not voice-matched.
 - **Result: PASS**
 
@@ -126,7 +124,7 @@ Subject: Retraso en la entrega de la fase 2
 
 Hola [nombre],
 
-La entrega de la fase 2 se mueve una semana por una dependencia del proveedor de pagos. Nueva fecha: [fecha].
+La entrega de la fase 2 se mueve al [fecha]. QA encontró errores en el módulo de reportes.
 
 Saludos,
 Alex
@@ -137,12 +135,12 @@ Subject: Retraso en la entrega de la fase 2
 
 Hola [nombre],
 
-La entrega de la fase 2 se retrasa una semana por una dependencia del proveedor de pagos. La nueva fecha es [fecha].
+La entrega de la fase 2 se retrasa porque QA encontró errores en el módulo de reportes. La nueva fecha es [fecha].
 
 Saludos,
 [tu nombre]
 ```
-> B is flagged: borrador neutro, no ajustado a tu voz. The difference is small by design (both obey the anti-filler rules); A uses Alex's phrasing ("se mueve", "Nueva fecha:") and sign-off.
+> B is flagged: borrador neutro, no ajustado a tu voz. The difference is small by design (both obey the anti-filler rules); A uses Alex's phrasing (date first, "se mueve al [fecha]", then the reason) and sign-off.
 
 ## 7. With vs. without profile: Slack
 

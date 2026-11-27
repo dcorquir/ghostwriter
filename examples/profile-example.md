@@ -67,9 +67,9 @@ Adjustments:
 - Un 👍 ocasional para confirmar; nada más de emoji.
 
 Examples:
-1. ya quedó el fix en staging, @[nombre] me das el ok para subirlo a prod?
+1. ya quedó el fix en staging, @[nombre] me das el ok pls para subirlo a prod?
 2. no alcanzo a revisar hoy, lo veo mañana a primera hora 👍
-3. ojo con la migración, tarda como 10 min y bloquea la tabla de pedidos. mejor la corremos después de las 8
+3. ojo con la migración, tarda como 10 min y bloquea la tabla de pedidos. mejor la corremos tmr después de las 8
 
 ### jira
 

@@ -16,7 +16,7 @@ to fill gaps.
   formality of the incoming message.
 - **Opening:** the first sentence carries the point: the answer, the update or
   the request. Context follows only if the client needs it.
-- **A clear ask:** if something is needed from the client, state it once, with
+- **A clear ask:** only if the user's request includes one, state it once, with
   what is needed and by when (`[fecha]` if unknown). One ask per email when
   possible; if several, a short list.
 - **Closing:** the next step and who owns it, then the user's sign-off from the
